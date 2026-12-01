@@ -24,14 +24,21 @@ cmd export PAGER=cat
 
 connect (c) [<db_name>] ::
     psql --host $PG_HOST -p $PG_PORT -d ${1:-$PG_DB} -U $PG_USER
+    !! cat /tmp/pg_db_list
 
-set connection defaults (scd) <host> <port> <db_name> <username> <password> ::
+set connection defaults (scd) <host> <port> <db_name> <username> <PASSWORD> ::
     echo "# Created: $(date)" > ./pg_conn_defaults
     echo "export PG_HOST=\"$1\"" >> ./pg_conn_defaults
     echo "export PG_PORT=\"$2\"" >> ./pg_conn_defaults
     echo "export PG_DB=\"$3\"" >> ./pg_conn_defaults
     echo "export PG_USER=\"$4\"" >> ./pg_conn_defaults
-    echo "export PG_password=\"$5\"" >> ./pg_conn_defaults
+    echo "export PG_PASSWORD=\"$5\"" >> ./pg_conn_defaults
+
+print connection details (pcd) ::
+    echo pg_conn_details
+    echo ---------------
+    cat ./pg_conn_defaults
+    echo
 
 # -------------------------------------------------------------------------------------------------
 = DICTIONARY
@@ -39,6 +46,7 @@ set connection defaults (scd) <host> <port> <db_name> <username> <password> ::
 
 describe (d) <db_name> <schema_name> <object_name> ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "\d \"$2\".\"$3\""
+    !! cat /tmp/pg_db_list
 
 cmd cld='
     SELECT
@@ -55,8 +63,8 @@ cmd cld='
     ORDER BY d.datname'
 
 list databases (ld) ::
+    psql -t --host $PG_HOST -p $PG_PORT -U $PG_USER -c "SELECT datname FROM pg_database" > /tmp/pg_db_list
     psql --host $PG_HOST -p $PG_PORT -U $PG_USER -c "$cld"
-    # psql --host $PG_HOST -p $PG_PORT -d $PG_DB -U $PG_USER -c "\l"
 
 cmd iq="
     SELECT
@@ -80,6 +88,7 @@ cmd iq="
 
 list indices (li) <db_name> [<schema_name>] ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "${iq//SCHEMANAME/$2}"
+    !! cat /tmp/pg_db_list
 
 cmd sq="
     SELECT
@@ -100,6 +109,7 @@ cmd sq="
 list schema (ls) [<db_name>] ::
     echo "DATABASE: ${1:-$PG_DB}"
     psql --host $PG_HOST -p $PG_PORT -d ${1:-$PG_DB} -U $PG_USER -c "${sq}"
+    !! cat /tmp/pg_db_list
 
 cmd tq="
     SELECT
@@ -120,6 +130,7 @@ cmd tq="
 
 list tables (lt) <db_name> [<schema_name>] ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "${tq//SCHEMANAME/$2}"
+    !! cat /tmp/pg_db_list
 
 cmd oq="
     WITH objs AS (
@@ -192,6 +203,7 @@ cmd sq="
 
 search dictionary (sd) <db_name> <search_term> ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "${sq//SEARCHTERM/$2}"
+    !! cat /tmp/pg_db_list
     ## % matches multiple chars (inc. none), _ matches a single char
 
 # -------------------------------------------------------------------------------------------------
@@ -200,10 +212,12 @@ search dictionary (sd) <db_name> <search_term> ::
 
 run sql (rs) <db_name> <sql> ::
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c "$2"
+    !! cat /tmp/pg_db_list
 
 select all (sa) <db_name> [<schema_name>] <table_name> ::
     if [[ "$3" == "" ]]; then tn="\"$2\""; sn=""; else tn="\"$3\""; sn="\"$2\"."; fi
     psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c 'SELECT * FROM '${sn}${tn}
+    !! cat /tmp/pg_db_list
 
 truncate table (tt) <db_name> [<schema_name>] <table_name> ::
     if [[ "$3" == "" ]]; then tn="\"$2\""; sn=""; else tn="\"$3\""; sn="\"$2\"."; fi
@@ -211,6 +225,7 @@ truncate table (tt) <db_name> [<schema_name>] <table_name> ::
     if [[ ${yn^} == Y ]]; then
         psql --host $PG_HOST -p $PG_PORT -d $1 -U $PG_USER -c 'TRUNCATE TABLE '${sn}${tn}
     fi
+    !! cat /tmp/pg_db_list
 ```
 
 ## Alias file
@@ -239,13 +254,41 @@ _pg_complete() {
         prev="${COMP_WORDS[COMP_CWORD-$prev_step]}"
     done
 
+        if [[ "$all" == "connect" || "$prev" == "pc" || "$prev" == "@pc" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "describe" || "$prev" == "pd" || "$prev" == "@pd" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "list indices" || "$prev" == "pli" || "$prev" == "@pli" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "list schema" || "$prev" == "pls" || "$prev" == "@pls" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "list tables" || "$prev" == "plt" || "$prev" == "@plt" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "search dictionary" || "$prev" == "psd" || "$prev" == "@psd" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "run sql" || "$prev" == "prs" || "$prev" == "@prs" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "select all" || "$prev" == "psa" || "$prev" == "@psa" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
+        if [[ "$all" == "truncate table" || "$prev" == "ptt" || "$prev" == "@ptt" ]]; then
+            COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
+        fi
 }
-complete -F _pg_complete pg @phe @pc @pscd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt
+complete -F _pg_complete pg @phe @pc @pscd @ppcd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt
 
 # Shortcut aliases
 alias @phe='pg phe'
 alias @pc='pg pc'
 alias @pscd='pg pscd'
+alias @ppcd='pg ppcd'
 alias @pd='pg pd'
 alias @pld='pg pld'
 alias @pli='pg pli'
@@ -287,7 +330,7 @@ if [[ "$1" == "help" || "$1" == "phe" ]]; then
    usage="\x1b[95mhelp \x1b[96m(phe)\x1b[97m [filter]\x1b[92m # Show help, optionally filtered by pattern\x1b[0m"
    check_params $# 0 "Usage: $usage"
    
-   echo -e "\x1b[95mgenerated:2026-11-26 13:36\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-11-30 14:50\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then
@@ -331,15 +374,27 @@ fi
 
 if [[ "$1 $2 $3" == "set connection defaults" || "$1" == "pscd" ]]; then
    [[ "$1" == "pscd" ]] && shift || shift 3
-   usage="\x1b[95mset connection defaults \x1b[96m(pscd)\x1b[97m <host> <port> <db_name> <username> <password>\x1b[0m"
+   usage="\x1b[95mset connection defaults \x1b[96m(pscd)\x1b[97m <host> <port> <db_name> <username> <PASSWORD>\x1b[0m"
    check_params $# 5 "Usage: $usage"
-   print_command " echo \"# Created: $(date)\" > ./pg_conn_defaults; echo \"export PG_HOST=\\"$1\\"\" >> ./pg_conn_defaults; echo \"export PG_PORT=\\"$2\\"\" >> ./pg_conn_defaults; echo \"export PG_DB=\\"$3\\"\" >> ./pg_conn_defaults; echo \"export PG_USER=\\"$4\\"\" >> ./pg_conn_defaults; echo \"export PG_password=\\"$5\\"\" >> ./pg_conn_defaults"
+   print_command " echo \"# Created: $(date)\" > ./pg_conn_defaults; echo \"export PG_HOST=\\"$1\\"\" >> ./pg_conn_defaults; echo \"export PG_PORT=\\"$2\\"\" >> ./pg_conn_defaults; echo \"export PG_DB=\\"$3\\"\" >> ./pg_conn_defaults; echo \"export PG_USER=\\"$4\\"\" >> ./pg_conn_defaults; echo \"export PG_PASSWORD=\\"$5\\"\" >> ./pg_conn_defaults"
    echo "# Created: $(date)" > ./pg_conn_defaults
    echo "export PG_HOST=\"$1\"" >> ./pg_conn_defaults
    echo "export PG_PORT=\"$2\"" >> ./pg_conn_defaults
    echo "export PG_DB=\"$3\"" >> ./pg_conn_defaults
    echo "export PG_USER=\"$4\"" >> ./pg_conn_defaults
-   echo "export PG_password=\"$5\"" >> ./pg_conn_defaults
+   echo "export PG_PASSWORD=\"$5\"" >> ./pg_conn_defaults
+   exit
+fi
+
+if [[ "$1 $2 $3" == "print connection details" || "$1" == "ppcd" ]]; then
+   [[ "$1" == "ppcd" ]] && shift || shift 3
+   usage="\x1b[95mprint connection details \x1b[96m(ppcd)\x1b[97m\x1b[0m"
+   check_params $# 0 "Usage: $usage"
+   print_command " echo pg_conn_details; echo ---------------; cat ./pg_conn_defaults; echo"
+   echo pg_conn_details
+   echo ---------------
+   cat ./pg_conn_defaults
+   echo
    exit
 fi
 section="DICTIONARY"
@@ -370,7 +425,8 @@ if [[ "$1 $2" == "list databases" || "$1" == "pld" ]]; then
    [[ "$1" == "pld" ]] && shift || shift 2
    usage="\x1b[95mlist databases \x1b[96m(pld)\x1b[97m\x1b[0m"
    check_params $# 0 "Usage: $usage"
-   print_command " psql --host $PG_HOST -p $PG_PORT -U $PG_USER -c \"$cld\""
+   print_command " psql -t --host $PG_HOST -p $PG_PORT -U $PG_USER -c \"SELECT datname FROM pg_database\" > /tmp/pg_db_list; psql --host $PG_HOST -p $PG_PORT -U $PG_USER -c \"$cld\""
+   psql -t --host $PG_HOST -p $PG_PORT -U $PG_USER -c "SELECT datname FROM pg_database" > /tmp/pg_db_list
    psql --host $PG_HOST -p $PG_PORT -U $PG_USER -c "$cld"
    exit
 fi

@@ -22,6 +22,6 @@ web_desc_line="Runs windows gvim and fixes file paths"
 
 files="$*"
 fixed_files="$(echo $files | sed 's/\/c\//C:\//g')"
-/c/Program\ Files/Vim/vim92/gvim.exe "$fixed_files" &
+/c/Program\ Files/Vim/vim92/gvim.exe --remote-tab-silent "$fixed_files" &
 
 ```
