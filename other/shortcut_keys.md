@@ -9,12 +9,12 @@
 | Key | Description |
 |-----|-------------|
 | `!!` | Run last command |
-| `!$` | The last word of the previous command (same as ALT+.) |
-| `!$:p` | Print out the word that !$ would substitute |
-| `!*` | The previous command except for the first word (e.g., if you type find some_file.txt /, then !* would give you some_file.txt /) |
 | `!*:p` | Print out what !* would substitute |
-| `!blah` | Run the most recent command that starts with blah |
+| `!*` | The previous command except for the first word (e.g., if you type find some_file.txt /, then !* would give you some_file.txt /) |
+| `!$:p` | Print out the word that !$ would substitute |
+| `!$` | The last word of the previous command (same as ALT+.) |
 | `!blah:p` | Print out the command that !blah would run (also adds it as the latest command in the command history |
+| `!blah` | Run the most recent command that starts with blah |
 
 ### Command Control
 
@@ -49,12 +49,12 @@
 | Key | Description |
 |-----|-------------|
 | `ALT+.` | Use the last word of the previous command |
+| `CTRL+_` | Undo last command |
 | `CTRL+G` | Escape from history searching mode |
 | `CTRL+J` | End the search at current history entry |
 | `CTRL+N` | Next command in history (i.e., walk forward through the command history) |
 | `CTRL+P` | Previous command in history (i.e., walk back through the command history) |
 | `CTRL+R` | Search the history backwards |
-| `CTRL+_` | Undo last command |
 
 ## Claude
 
@@ -78,21 +78,21 @@
 | `CTRL+8` | Quote |
 | `CTRL+ENTER` | Publish page |
 | `CTRL+ENTER` | Publish |
-| `CTRL+SHIFT+I` | Insert table |
+| `CTRL+h` | Find / Replace |
+| `CTRL+k` | Insert link |
+| `CTRL+m` | Insert files & images |
 | `CTRL+SHIFT+a` | Insert macro |
 | `CTRL+SHIFT+b` | Bulleted list |
 | `CTRL+SHIFT+d` | Insert markup |
 | `CTRL+SHIFT+e` | Preview |
+| `CTRL+SHIFT+I` | Insert table |
 | `CTRL+SHIFT+n` | Numbered list |
 | `CTRL+SHIFT+s` | Strikethrough |
-| `CTRL+h` | Find / Replace |
-| `CTRL+k` | Insert link |
-| `CTRL+m` | Insert files & images |
 | `CTRL+y` | Redo |
+| `e` | Open the editor |
 | `SHIFT+ENTER` | Insert a hard break |
 | `SHIFT+TAB` | Outdent item when in a list / Move cursor to previous cell in the table |
 | `TAB` | Indent item when in a list / Move cursor to next cell in the table |
-| `e` | Open the editor |
 
 ## DrawIO
 
@@ -224,8 +224,8 @@
 | Key | Description |
 |-----|-------------|
 | `ALT+Mouse wheel` | Canvas Zoom In/Out |
-| `CTRL + (Numpad)` | Zoom In |
 | `CTRL - (Numpad)` | Zoom Out |
+| `CTRL + (Numpad)` | Zoom In |
 | `CTRL 0` | Custom Zoom |
 | `CTRL+H` | Reset View |
 | `CTRL+J` | Fit Page |
@@ -315,11 +315,11 @@
 | Key | Description |
 |-----|-------------|
 | `Alt+-` | Switch to the Week view |
-| `Alt+0` | View 10 days |
 | `Alt+=` | Switch to the Month view |
+| `Alt+0` | View 10 days |
 | `Alt+Down` | Go to the same day in the next week |
-| `Alt+Up` | Go to the same day in the previous week |
 | `Alt+key for number of days` | View from one through nine days |
+| `Alt+Up` | Go to the same day in the previous week |
 | `Ctrl+Tab or F6` | Move between the Calendar view, TaskPad, and Folder list |
 | `Left` | Go to the previous day |
 | `Right` | Go to the next day |
@@ -361,6 +361,7 @@
 | Key | Description |
 |-----|-------------|
 | `Alt+- or Ctrl+Alt+3` | Switch to the Full Week view |
+| `Alt+= or Ctrl+Alt+4` | Switch to Month view |
 | `Alt+0` | Show ten days in the calendar |
 | `Alt+1` | Show one day in the calendar |
 | `Alt+2` | Show two days in the calendar |
@@ -371,12 +372,9 @@
 | `Alt+7` | Show seven days in the calendar |
 | `Alt+8` | Show eight days in the calendar |
 | `Alt+9` | Show nine days in the calendar |
-| `Alt+= or Ctrl+Alt+4` | Switch to Month view |
 | `Alt+D` | Dismiss the reminder |
 | `Alt+Down` | Go to the next week |
 | `Alt+End` | Go to the end of the week |
-| `Alt+H+I` | Open the New Items menu to select which item you'd like to create |
-| `Alt+H+R or Ctrl+Alt+1` | Show the daily view |
 | `Alt+H,A,B` | Open the address book |
 | `Alt+H,C,G` | Create a new calendar group or add a department calendar |
 | `Alt+H,C,O` | Open the Outlook Options dialog box for calendars |
@@ -390,6 +388,8 @@
 | `Alt+H,S,C` | Share a calendar with others |
 | `Alt+H,S,V or Ctrl+Alt+5` | Show the selected schedule in a horizontal layout if you want to compare calendars to schedule meetings |
 | `Alt+H,X` | Show the next seven days |
+| `Alt+H+I` | Open the New Items menu to select which item you'd like to create |
+| `Alt+H+R or Ctrl+Alt+1` | Show the daily view |
 | `Alt+Home` | Go to the start of the week |
 | `Alt+O` | Open an appointment when the reminder appears |
 | `Alt+PgDown` | Go to the next month |
@@ -435,6 +435,8 @@
 | Key | Description |
 |-----|-------------|
 | `Alt+O` | Display the Format Text tab on the ribbon |
+| `Ctrl+[ or Ctrl+Shift+<` | Decrease the font size |
+| `Ctrl+] or Ctrl+Shift+>` | Increase the font size |
 | `Ctrl+B` | Apply bold formatting |
 | `Ctrl+C or Ctrl+Insert` | Copy a selection |
 | `Ctrl+E` | Center text |
@@ -457,19 +459,17 @@
 | `Ctrl+U` | Underline text |
 | `Ctrl+V or Shift+Insert` | Paste the copied or cut selection |
 | `Ctrl+X or Shift+Delete` | Cut a selection |
-| `Ctrl+[ or Ctrl+Shift+<` | Decrease the font size |
-| `Ctrl+] or Ctrl+Shift+>` | Increase the font size |
 | `Shift+F3` | Switch the case of the first letter in a selected word or line |
 
 ### Frequently Used
 
 | Key | Description |
 |-----|-------------|
-| `Alt+H` | Go to the Home tab |
 | `Alt+H,F,W` | Forward a message |
 | `Alt+H,M,V` | Move an item to a folder |
 | `Alt+H,R,A` | Select the Reply All option |
 | `Alt+H,R,P` | Reply to a message |
+| `Alt+H` | Go to the Home tab |
 | `Alt+J,A,2,A,V` | Open the Save As dialog box on the Attachment tab |
 | `Alt+J,S` | Go to the Send/Receive tab |
 | `Alt+N,A,F` | Insert a file |
@@ -500,12 +500,12 @@
 | Key | Description |
 |-----|-------------|
 | `Alt+Enter` | Show email properties |
-| `Alt+H+D` | Delete a message |
 | `Alt+H,F,W` | Forward a message |
 | `Alt+H,J,O` | Set the junk mail options |
 | `Alt+H,R,A` | Select the Reply All option |
 | `Alt+H,R,P` | Reply to a message |
 | `Alt+H,X` | Ignore a message |
+| `Alt+H+D` | Delete a message |
 | `Alt+J,S,M,C` | Mark an item to download a copy |
 | `Alt+J,S,M,T` | Mark an item to download |
 | `Alt+J,S,U,K` | Unmark all items to download |
@@ -516,8 +516,8 @@
 | `Ctrl+Shift+G` | Add Custom Flag to message |
 | `Ctrl+Shift+S` | Post to a folder |
 | `Ctrl+Shift+V` | Move message to folder |
-| `Ctrl+Shift+W` | Display a blocked content menu |
 | `Ctrl+Shift+W,P` | Download blocked pictures or images |
+| `Ctrl+Shift+W` | Display a blocked content menu |
 | `Ctrl+Shift+Y` | Copy item to a folder |
 | `Ctrl+Space` | Select or cancel selection of the active item |
 | `Ctrl+U` | Mark a message as unread |
@@ -635,29 +635,33 @@
 
 | Key | Description |
 |-----|-------------|
-| `+ (Plus) OR A` | Show invite list during call |
 | `:[Character]` | Show autocomplete options for emoji |
 | `@[Character]` | Show autocomplete options for display names |
 | `@[username]` | Notify specific person |
 | `@channel` | Notify all members of channel, whether they're active or not |
 | `@everyone` | Notify all members of channel #general |
 | `@here` | Notify active members of channel |
+| `#[Character]` | Show autocomplete options for channel names |
+| `+ (Plus) OR A` | Show invite list during call |
+| `ALT+click message` | Mark message as oldest unread message |
 | `ALT+DownArrow` | Jump to next channel or DM |
 | `ALT+SHIFT+DownArrow` | Jump to next unread channel or DM |
 | `ALT+SHIFT+UpArrow` | Jump to previous unread channel or DM |
 | `ALT+UpArrow` | Jump to previous channel or DM |
-| `ALT+click message` | Mark message as oldest unread message |
 | `CTRL+,` | Open Preferences |
 | `CTRL+.` | Toggle right-hand pane |
+| `CTRL+[Number]` | Switch to specific workspace |
 | `CTRL+/` | Open Keyboard Shortcuts pane |
 | `CTRL+ALT` | Show numbers assigned to workspaces in sidebar |
 | `CTRL+B` | Bold selected text |
 | `CTRL+F` | Search the current channel or DM |
 | `CTRL+I` | Italicize selected text |
 | `CTRL+K` | Open Quick Switcher |
+| `CTRL+SHIFT+[` | Switch to previous workspace |
+| `CTRL+SHIFT+]` | Switch to next workspace |
+| `CTRL+SHIFT+>` | Indent selected text |
 | `CTRL+SHIFT+7` | Format selected text as numbered list |
 | `CTRL+SHIFT+8` | Format selected text as bulleted list |
-| `CTRL+SHIFT+>` | Indent selected text |
 | `CTRL+SHIFT+A` | Open All Unreads view |
 | `CTRL+SHIFT+C` | Format selected text as inline code |
 | `CTRL+SHIFT+Enter` | Create snippet in current channel or DM |
@@ -670,19 +674,15 @@
 | `CTRL+SHIFT+W` | Open Workspace Directory |
 | `CTRL+SHIFT+X` | Strike through selected text |
 | `CTRL+SHIFT+Y` | Set or edit your Slack status |
-| `CTRL+SHIFT+[` | Switch to previous workspace |
-| `CTRL+SHIFT+]` | Switch to next workspace |
 | `CTRL+U` | Upload file to current channel or DM |
-| `CTRL+[Number]` | Switch to specific workspace |
+| `e+(1-9)` | View and select emoji during call |
 | `ESC` | Mark all messages in current channel or DM as read |
+| `m` | Toggle mute during call |
 | `SHIFT+DownArrow` | Select text to end of current line in message draft |
-| `SHIFT+ESC` | Mark all messages as read |
 | `SHIFT+Enter` | Insert new line in message draft |
+| `SHIFT+ESC` | Mark all messages as read |
 | `SHIFT+UpArrow` | Select text to beginning of current line in message draft |
 | `UpArrow` | Edit your last message in current channel or DM |
-| `#[Character]` | Show autocomplete options for channel names |
-| `e+(1-9)` | View and select emoji during call |
-| `m` | Toggle mute during call |
 | `v` | Toggle video during call |
 
 ## VS Code
