@@ -15,3 +15,4 @@ I particularly enjoy solving complex problems and turning challenging requiremen
 I have significant experience working with highly sensitive and security-critical data. I built one of Europe's largest Oracle Data Warehouses for a National Security client, giving me a strong understanding of the architectural, operational and security challenges associated with large-scale, highly sensitive data environments.
 
 I am comfortable working closely with both business stakeholders and technical delivery teams, translating between strategic requirements and technical implementation. I believe the distinction between an architect and an engineer/developer is often blurred, and I thrive on being involved in delivering the solutions I design. I am a certified Agile Scrum Master and a strong advocate of DevOps principles and collaborative delivery.
+
