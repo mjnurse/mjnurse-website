@@ -16,3 +16,4 @@ I have significant experience working with highly sensitive and security-critica
 
 I am comfortable working closely with both business stakeholders and technical delivery teams, translating between strategic requirements and technical implementation. I believe the distinction between an architect and an engineer/developer is often blurred, and I thrive on being involved in delivering the solutions I design. I am a certified Agile Scrum Master and a strong advocate of DevOps principles and collaborative delivery.
 
+
