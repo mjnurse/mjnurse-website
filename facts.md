@@ -4,11 +4,13 @@ A list of FACTS!
 
 <!-- FACTS:START -->
 
-**Fact 3** - ​I would rather be an optimist who gets things wrong than a pessimist who gets things right. *2026-12-02*
+**Fact 4** - Modern hard disk drives "fly" their read/write heads at roughly 3 nanometres above the disk which is spinning at 7,200+ RPM -the equivalent to flying a Boeing 747 at 500mph less than a millimetres off the ground without ever touching it. *2026-12-04*
+
+**Fact 3** - ​I would rather be an optimist who gets things wrong than a pessimist who gets things right. *2026-12-03*
 
 **Fact 2** - If two people stood about a metre apart with 1% more electrons than protons, their electrostatic repulsion would be strong enough to hold the weight of the Earth. *2026-12-02*
 
-**Fact 1** - Using its 300-meter dish as a planetary radar transmitter, the Arecibo Observatory sent radio pulses toward asteroids and comets to map their shapes and rotation from the returning echoes. *2026-12-02*
+**Fact 1** - Using its 300-meter dish as a planetary radar transmitter, the Arecibo Observatory sent radio pulses toward asteroids and comets to map their shapes and rotation from the returning echoes. *2026-12-01*
 
 <!-- FACTS:END -->
 
