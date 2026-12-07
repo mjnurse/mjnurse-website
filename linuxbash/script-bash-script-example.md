@@ -1,0 +1,97 @@
+---
+title: bash-script-example: Example bash script
+---
+
+```bash
+#!/usr/bin/env bash
+help_text="
+NAME
+    bash-func - A descriptive name for this script
+
+USAGE
+    bash-func [options] <parameters>
+
+OPTIONS
+    -h, --help
+        Show help text and exit.
+
+DESCRIPTION
+    This script demonstrates best practices for bash scripting including
+    proper argument parsing, error handling, and structured documentation.
+
+AUTHOR
+    mjnurse.github.io - 2026
+"
+
+# help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder
+help_line="Example bash script"
+web_desc_line="Example bash script"
+
+# Display usage derived from the help_text
+usage() {
+    awk '
+    /^USAGE$/ { u=1; next }
+    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }
+    u && NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }
+    os && /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }
+    os && o && NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;
+                    dsc[n]=d; l=length(o); if (l>mw) mw=l; o="" }
+    END { for (i=1; i<=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }' <<< "$help_text"
+}
+
+set -euo pipefail # Treat unset variables as an error, fail on pipe errors
+#set -x # for debug, or run bash -x <script>
+
+# Terminal Colours
+cdef="\x1b[39m" # default colour
+cbla="\x1b[30m"; cgra="\x1b[90m"; clgra="\x1b[37m"; cwhi="\x1b[97m"
+cred="\x1b[31m"; cgre="\x1b[32m"; cyel="\x1b[33m"; cblu="\x1b[34m"; cmag="\x1b[35m"; ccya="\x1b[36m";
+clred="\x1b[91m"; clgre="\x1b[92m"; clyel="\x1b[93m"; clblu="\x1b[94m"; clmag="\x1b[95m"; clcya="\x1b[96m"
+
+# Create temporary file with cleanup
+tmpfile=$(mktemp)
+trap 'rm -f "$tmpfile"' EXIT
+
+# Split combined short arguments (eg -abc) into individual arguments (-a -b -c). Remove "=" symbols.
+new_args=()
+while [[ $# -gt 0 ]]; do
+    if [[ $1 == -* && $1 != --* && ${#1} -gt 2 ]]; then
+        for ((i=1; i<${#1}; i++)); do
+            arg="${1:i:1}"
+            if [[ $arg == "=" ]]; then new_args+=("${1:i+1}"); break; fi
+            new_args+=("-$arg")
+        done
+    else
+        new_args+=("${1/=/ }")
+    fi
+    shift
+done
+set -- "${new_args[@]}"
+
+# Parse command line arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -h|--help)
+            echo -e "$help_text"
+            exit 0
+            ;;
+        -*|--*)
+            echo "Unknown option: $1"
+            usage
+            exit 1
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
+
+# Validate required arguments
+if [[ $# -eq 0 ]]; then
+    echo "No arguments provided."
+    usage
+    exit 1
+fi
+
+
+```
