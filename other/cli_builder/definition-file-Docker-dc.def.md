@@ -251,7 +251,7 @@ _dc_complete() {
             COMPREPLY=( $(compgen -W "$(docker network ls --format '{{.Name}}')" -- "$cur") )
         fi
 }
-complete -F _dc_complete dc @dhe @dli @drm @dps @dlo @der @dpu @dmv @dre @dru @dsh @dst @ds @dso @dcb @dcdo @dcls @dcre @dct @dcup @dcbup @dln @dpn @drn @dspa @dvls
+complete -F _dc_complete dc @dhe @dli @drm @dps @dlo @der @dpu @dmv @dre @dru @dsh @dst @ds @dso @dcb @dcdo @dcls @dcre @dct @dcup @dcbup @dln @dpn @drn @dspa @dvls @d
 
 # Shortcut aliases
 alias @dhe='dc dhe'
@@ -280,6 +280,7 @@ alias @dpn='dc dpn'
 alias @drn='dc drn'
 alias @dspa='dc dspa'
 alias @dvls='dc dvls'
+alias @d='dc help'
 ```
 
 ## Bash script
@@ -311,7 +312,7 @@ if [[ "$1" == "help" || "$1" == "dhe" ]]; then
    usage="\x1b[95mhelp \x1b[96m(dhe)\x1b[97m [filter]\x1b[92m # Show help, optionally filtered by pattern\x1b[0m"
    check_params $# 0 "Usage: $usage"
    
-   echo -e "\x1b[95mgenerated:2026-12-03 14:47\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-12-08 10:24\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then

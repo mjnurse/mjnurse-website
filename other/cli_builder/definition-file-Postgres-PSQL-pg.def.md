@@ -282,7 +282,7 @@ _pg_complete() {
             COMPREPLY=( $(compgen -W "$(cat /tmp/pg_db_list)" -- "$cur") )
         fi
 }
-complete -F _pg_complete pg @phe @pc @pscd @ppcd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt
+complete -F _pg_complete pg @phe @pc @pscd @ppcd @pd @pld @pli @pls @plt @plo @psd @prs @psa @ptt @p
 
 # Shortcut aliases
 alias @phe='pg phe'
@@ -299,6 +299,7 @@ alias @psd='pg psd'
 alias @prs='pg prs'
 alias @psa='pg psa'
 alias @ptt='pg ptt'
+alias @p='pg help'
 ```
 
 ## Bash script
@@ -330,7 +331,7 @@ if [[ "$1" == "help" || "$1" == "phe" ]]; then
    usage="\x1b[95mhelp \x1b[96m(phe)\x1b[97m [filter]\x1b[92m # Show help, optionally filtered by pattern\x1b[0m"
    check_params $# 0 "Usage: $usage"
    
-   echo -e "\x1b[95mgenerated:2026-11-30 14:50\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-12-08 10:24\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then

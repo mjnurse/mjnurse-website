@@ -80,7 +80,7 @@ _r_complete() {
     done
 
 }
-complete -F _r_complete r @rhe @rerd @rsm @rrm @rhm @rsh @rrh @rhh @rcba
+complete -F _r_complete r @rhe @rerd @rsm @rrm @rhm @rsh @rrh @rhh @rcba @r
 
 # Shortcut aliases
 alias @rhe='r rhe'
@@ -92,6 +92,7 @@ alias @rsh='r rsh'
 alias @rrh='r rrh'
 alias @rhh='r rhh'
 alias @rcba='r rcba'
+alias @r='r help'
 ```
 
 ## Bash script
@@ -123,7 +124,7 @@ if [[ "$1" == "help" || "$1" == "rhe" ]]; then
    usage="\x1b[95mhelp \x1b[96m(rhe)\x1b[97m [filter]\x1b[92m # Show help, optionally filtered by pattern\x1b[0m"
    check_params $# 0 "Usage: $usage"
    
-   echo -e "\x1b[95mgenerated:2026-11-30 14:11\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-12-08 10:24\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then
