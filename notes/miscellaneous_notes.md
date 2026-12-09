@@ -238,6 +238,21 @@ The notes captured in the Linux notes tool = `n`.
 <tr><td><code>tar -xvzf &lt;filename&gt;</code></td><td>Extract zipped tarball</td></tr>
 </table>
 
+### tmux
+
+<table>
+<tr><td><code>Ctrl+b then % or "</code></td><td>Split the current pane side-by-side (%) or top-and-bottom (").</td></tr>
+<tr><td><code>Ctrl+b then Arrow key (or o)</code></td><td>Move focus between panes.</td></tr>
+<tr><td><code>Ctrl+b then [</code></td><td>Enter scroll/copy mode to scroll back through terminal output</td></tr>
+<tr><td><code>Ctrl+b then c</code></td><td>Create a new window (like a tab).</td></tr>
+<tr><td><code>Ctrl+b then d</code></td><td>Detach from the session</td></tr>
+<tr><td><code>Ctrl+b then n/p (or 0–9)</code></td><td>Switch to the next/prev window, or directly to window number.</td></tr>
+<tr><td><code>Ctrl+b then z</code></td><td>Toggle zoom (temporarily expand to full screen)</td></tr>
+<tr><td><code>tmux attach -t &lt;name&gt; (or just tmux a)</code></td><td>Reattach to a running session.</td></tr>
+<tr><td><code>tmux ls</code></td><td>List all running sessions.</td></tr>
+<tr><td><code>tmux new -s &lt;name&gt;</code></td><td>Start a new named session.</td></tr>
+</table>
+
 ### tr
 
 <table>
