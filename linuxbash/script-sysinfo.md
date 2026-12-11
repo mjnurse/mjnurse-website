@@ -6,7 +6,7 @@ title: sysinfo: Display Linux/macOS system information
 #!/usr/bin/env bash
 help_text="
 usage: sysinfo
--h : This help text.
+-h : Help text.
 -a : Show all information.
 -d : Show disk usage information.
 -n : Show network information.
@@ -83,7 +83,7 @@ while [[ "${1:-}" != "" ]]; do
         -d|--disk) # arg: Show disk information.
             disk=true
             ;;
-        -h|--help) # arg: Show this help text.
+        -h|--help) # arg: Show help text.
             usage
             ;;
         -n|--network) # arg: Show network information.
@@ -433,4 +433,5 @@ if ! $processes || ! $network || ! $disk || ! $security; then
         cecho gra "-s : Show security information"
     fi
 fi
+
 ```

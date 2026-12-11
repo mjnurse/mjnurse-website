@@ -48,7 +48,7 @@ function print_parameters() {
 while [[ "$1" ]]; do
   case $1 in
     -h|--help)
-      # Desc: To show this help message.
+      # Desc: To show help message.
       echo "$help_text"
       print_parameters
       exit

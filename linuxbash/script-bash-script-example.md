@@ -2,6 +2,40 @@
 title: bash-script-example: Example bash script
 ---
 
+## Demo
+
+<pre style='background: black; color: white; margin-top: 20px;'>
+$ bash-script-example 
+No arguments provided.
+Usage: bash-func [options] &lt;parameters&gt;
+Options:
+  -h, --help  Show help text and exit.
+$
+$ bash-script-example -h
+
+NAME
+    bash-func - A descriptive name for this script
+
+USAGE
+    bash-func [options] &lt;parameters&gt;
+
+OPTIONS
+    -h, --help
+        Show help text and exit.
+
+DESCRIPTION
+    This script demonstrates best practices for bash scripting including
+    proper argument parsing, error handling, and structured documentation.
+
+AUTHOR
+    mjnurse.github.io - 2026
+
+$ 
+</pre>
+
+
+## Script
+
 ```bash
 #!/usr/bin/env bash
 help_text="
