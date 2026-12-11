@@ -6,6 +6,7 @@ title: Draw IO
 
 ## Labels
 
+| Keys | Action |
 | --- | --- |
 | Shift+Enter | New Line in Formatted Labels |
 | Enter | New Paragraph in Formatted Labels |
@@ -17,6 +18,8 @@ title: Draw IO
 
 ## Selection
 
+| Keys | Action |
+| --- | --- |
 | (Shift+)Tab | Select Next / Previous |
 | ALT+(Shift+)Tab | Select Child / Parent |
 | Shift+Drag | Add to Selection |
@@ -28,6 +31,8 @@ title: Draw IO
 
 ## View
 
+| Keys | Action |
+| --- | --- |
 | ALT+Mouse wheel | Canvas Zoom In/Out |
 | Mouse wheel | Canvas Vertical Scroll |
 | Shift+Mouse wheel | Canvas Horizontal Scroll |
@@ -46,6 +51,8 @@ title: Draw IO
 
 ## Sidebar/Connect
 
+| Keys | Action |
+| --- | --- |
 | ALT+(Shift+)Drag from sidebar | Disable replace, connect on drop (drop targets), Shift ignores current style |
 | ALT+(Shift / CTRL)+Click on a sidebar item | Inserts and connects the selected item (Shift ignores current style) |
 | Shift+Click on a sidebar item | Replaces the selected item with the clicked one |
@@ -54,6 +61,8 @@ title: Draw IO
 
 ## Tools
 
+| Keys | Action |
+| --- | --- |
 | CTRL+Shift+L | Toggle Layers Window |
 | CTRL+Shift+O | Toggle Outline Window |
 | CTRL+M | Edit Metadata |
@@ -62,6 +71,8 @@ title: Draw IO
 
 ## Documents
 
+| Keys | Action |
+| --- | --- |
 | CTRL+S | Save |
 | CTRL+Shift+S | Save as |
 | CTRL+Z | Undo |
@@ -79,6 +90,8 @@ title: Draw IO
 
 ## Canvas
 
+| Keys | Action |
+| --- | --- |
 | CTRL+G | Group |
 | CTRL+Shift+U | Ungroup |
 | CTRL+L / ALT+Shift+L | Lock/Unlock / Edit Link |
@@ -101,6 +114,8 @@ title: Draw IO
 
 ## Cursor / Page Keys
 
+| Keys | Action |
+| --- | --- |
 | Cursor | Scroll / Move cell (pt) |
 | Shift+Cursor | Move cell (grid size) |
 | CTRL+Cursor | Resize cell (pt, +Option on Mac) |
@@ -112,6 +127,8 @@ title: Draw IO
 
 ## Styles
 
+| Keys | Action |
+| --- | --- |
 | CTRL+Shift+R | Clear Default Style |
 | CTRL+E | Edit Style |
 | CTRL+Shift+D | Set as Default Style |
@@ -122,6 +139,8 @@ title: Draw IO
 
 ## Other
 
+| Keys | Action |
+| --- | --- |
 | ALT+Shift+P | Connection Points |
 | CTRL+Resize | Non-recursive group resize |
 | CTRL+Meta+Resize | Centered group resize |
