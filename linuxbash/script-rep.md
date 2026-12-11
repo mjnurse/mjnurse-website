@@ -49,7 +49,7 @@ while [[ 1 ]]; do
     echo "---------------------------------------"
     echo "Press RTN to run again (or CTRL-C exit)"
     echo "---------------------------------------"
-    read dummy || true
+    read dummy || exit 0
 
 done
 ```

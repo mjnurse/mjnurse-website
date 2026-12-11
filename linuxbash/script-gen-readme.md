@@ -1,0 +1,47 @@
+---
+title: gen-readme: Create a README.md for the bash scripts repo
+---
+
+```bash
+#!/usr/bin/env bash
+help_text="
+NAME
+  gen-bash-readme - Create a README.md for the bash scripts repo.
+
+USAGE
+  gen-bash-readme
+
+DESCRIPTION
+  Create a README.md for the bash scripts repo.
+
+AUTHOR
+  mjnurse.github.io - 2020
+"
+# help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder
+help_line="Create a README.md for the bash scripts repo"
+web_desc_line="Create a README.md for the bash scripts repo"
+
+# Display usage derived from the help_text
+usage() {
+    awk '
+    /^USAGE$/ { u=1; next }
+    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }
+    u && NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }
+    os && /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }
+    os && o && NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;
+                    dsc[n]=d; l=length(o); if (l>mw) mw=l; o="" }
+    END { for (i=1; i<=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }' <<< "$help_text"
+}
+
+set -euo pipefail # Treat unset variables as an error, fail on pipe errors
+
+rme="$HOME/mjnurse/bash/README.md"
+
+echo "# Bash Scripts" > "$rme"
+echo "" >> "$rme"
+
+echo "| c | Script | Description |" >> "$rme"
+echo "| - | ------ | ----------- |" >> "$rme"
+h -m | sed "s/^\(..\). /\1|\`/; s/: */\` | /; s/^/| /; s/$/ |/; s/  */ /g" >> "$rme" || true
+
+```

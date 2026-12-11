@@ -1,0 +1,107 @@
+---
+title: mdc: Formats markdown text with terminal colours
+---
+
+```bash
+#!/usr/bin/env bash
+help_text="
+NAME
+    mdc - Colour markdown text for the terminal.
+
+USAGE
+    mdc [file]
+    cat file.md | mdc
+
+OPTIONS
+    -h|--help
+        Show help text.
+
+DESCRIPTION
+    Formats markdown text with terminal colours. Reads from the file given
+    as parameter 1, or from stdin if no parameter is given.
+
+AUTHOR
+    mjnurse.github.io - 2026
+"
+
+# help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder
+help_line="Formats markdown text with terminal colours"
+web_desc_line="Formats markdown text with terminal colours"
+
+# Display usage derived from the help_text
+usage() {
+    awk '
+    /^USAGE$/ { u=1; next }
+    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }
+    u && NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }
+    os && /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }
+    os && o && NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;
+                    dsc[n]=d; l=length(o); if (l>mw) mw=l; o="" }
+    END { for (i=1; i<=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }' <<< "$help_text"
+}
+
+set -euo pipefail # Treat unset variables as an error, fail on pipe errors
+
+# Split combined short arguments (eg -abc) into individual arguments (-a -b -c). Remove "=" symbols.
+new_args=()
+while [[ $# -gt 0 ]]; do
+    if [[ $1 == -* && $1 != --* && ${#1} -gt 2 ]]; then
+        for ((i=1; i<${#1}; i++)); do
+            arg="${1:i:1}"
+            if [[ $arg == "=" ]]; then new_args+=("${1:i+1}"); break; fi
+            new_args+=("-$arg")
+        done
+    else
+        new_args+=("${1/=/ }")
+    fi
+    shift
+done
+set -- "${new_args[@]}"
+
+# Parse command line arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -h|--help)
+            echo -e "$help_text"
+            exit 0
+            ;;
+        -*|--*)
+            echo "Unknown option: $1"
+            usage
+            exit 1
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
+
+# Terminal Colours
+cdef="\x1b[39m" # default colour
+cbla="\x1b[30m"; cgra="\x1b[90m"; clgra="\x1b[37m"; cwhi="\x1b[97m"
+cred="\x1b[31m"; cgre="\x1b[32m"; cyel="\x1b[33m"; cblu="\x1b[34m"; cmag="\x1b[35m"; ccya="\x1b[36m";
+clred="\x1b[91m"; clgre="\x1b[92m"; clyel="\x1b[93m"; clblu="\x1b[94m"; clmag="\x1b[95m"; clcya="\x1b[96m"
+cbold="\x1b[1m"; cnorm="\x1b[0m"
+
+if [[ -n "${1:-}" ]]; then
+    if [[ ! -r "${1:-}" ]]; then
+        echo "mdc: cannot read file: ${1:-}" >&2
+        exit 1
+    fi
+    text="$(cat "${1:-}")"
+else
+    text="$(cat)"
+fi
+
+printf '%s\n' "$text" | sed "
+    s/^-/\n-/
+    s/^\(#.*\)\((.*)\)/\1$cgra\2$cdef/
+    s/^# .*/$clmag&$cdef/
+    s/^## .*/$clcya&$cdef/
+    s/^###.*/$clgre&$cdef/
+    s/\*\*\([^\*]*\)\*\*/$cbold\1$cnorm/g
+    s/^[0-9][0-9]-[0-9][0-9]-[0-9][0-9]:/$clcya&$cdef/
+" | sed "
+    /^$/N;/^\n$/D
+"
+```
