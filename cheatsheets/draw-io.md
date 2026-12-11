@@ -6,8 +6,8 @@ title: Draw IO
 
 ## Labels
 
-| Shift+Enter | New Line in Formatted Labels |
 | --- | --- |
+| Shift+Enter | New Line in Formatted Labels |
 | Enter | New Paragraph in Formatted Labels |
 | F2 / Enter | Start Editing Label of Selected Cell |
 | F2 / Tab / Esc | Stop Editing and Apply Value |
