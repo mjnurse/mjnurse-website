@@ -2,6 +2,7 @@
 title: Excel Cheat Sheet
 contents-list: h1,h2
 ---
+
 # Features
 
 ## 2d Lookup
@@ -75,10 +76,6 @@ To make this function reusable, go to the Formulas menu, Name Manager.  Create `
 
 # Functions
 
-## Compound Growth / Interest
-
-| <img src="/Cheatsheets-C/images/excel-compound-growth.png" width="800"> |
-
 ## Bytes Size String to Number
 
 A function to convert size in bytes value strings (eg 12gb, 3mb etc) to a number.
@@ -91,10 +88,6 @@ Option 1:
              LEFT(col,LEN(col)-2)*
              SWITCH(RIGHT(LOWER(col),2),"tb",2^10,"gb",1,"mb",1/2^10,"kb",1/2^20,-1)))
 ```
-
-### Function In Use
-
-![](/Cheatsheets-C/images/excel_size_string.png)
 
 ## Columns To SQL Insert Statement
 
