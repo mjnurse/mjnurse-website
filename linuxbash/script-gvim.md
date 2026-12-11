@@ -6,22 +6,25 @@ title: gvim: Runs windows gvim and fixes file paths
 #!/usr/bin/env bash
 help_text="
 NAME
-  gvim - Runs windows gvim and fixes files paths
+    gvim - Runs windows gvim and fixes files paths
 
 USAGE
-  gvim <filename(s)>
+    gvim <filename(s)>
 
 DESCRIPTION
-  Runs windows gvim and fixes files paths.
+    Runs windows gvim and fixes files paths.
 
 AUTHOR
-  mjnurse.github.io - 2020
+    mjnurse.github.io - 2020
 "
+
+# help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder
 help_line="Runs windows gvim and fixes file paths"
 web_desc_line="Runs windows gvim and fixes file paths"
+
+set -euo pipefail # Treat unset variables as an error, fail on pipe errors
 
 files="$*"
 fixed_files="$(echo $files | sed 's/\/c\//C:\//g')"
 /c/Program\ Files/Vim/vim92/gvim.exe --remote-tab-silent "$fixed_files" &
-
 ```
