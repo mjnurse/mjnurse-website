@@ -74,6 +74,7 @@ DESCRIPTION
 AUTHOR
     mjnurse.github.io - 2026
 "
+# help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder
 help_line="Search and find Unicode characters and icons"
 web_desc_line="Search and find Unicode characters and icons"
 
@@ -86,18 +87,29 @@ cbla="\x1b[30m"; cgra="\x1b[90m"; clgra="\x1b[37m"; cwhi="\x1b[97m"
 cred="\x1b[31m"; cgre="\x1b[32m"; cyel="\x1b[33m"; cblu="\x1b[34m"; cmag="\x1b[35m"; ccya="\x1b[36m";
 clred="\x1b[91m"; clgre="\x1b[92m"; clyel="\x1b[93m"; clblu="\x1b[94m"; clmag="\x1b[95m"; clcya="\x1b[96m"
 
-try="Try ${0##*/} -h for more information"
-tmp="${help_text##*USAGE}"
-usage=$(echo "Usage: ${tmp%%OPTIONS*}" | tr -d "\n" | sed "s/  */ /g")
+# Display usage derived from the help_text
+usage() {
+    awk '
+    /^USAGE$/ { u=1; next }
+    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }
+    u && NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }
+    os && /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }
+    os && o && NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;
+                    dsc[n]=d; l=length(o); if (l>mw) mw=l; o="" }
+    END { for (i=1; i<=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }' <<< "$help_text"
+}
 
-if [[ "$1" == "" ]]; then
-    echo "${usage}"
-    echo "${try}"
+set -euo pipefail # Treat unset variables as an error, fail on pipe errors
+#set -x # for debug, or run bash -x <script>
+
+if [[ "${1:-}" == "" ]]; then
+    usage
+    echo "Try ${0##*/} -h for more information"
     exit 1
 fi
 
 exact=false
-while [[ "$1" != "" ]]; do
+while [[ "${1:-}" != "" ]]; do
     case $1 in
         -h|--help)
             echo "$help_text"
@@ -1454,9 +1466,9 @@ chars=(
 if [[ $exact == true ]]; then
     sp=""
 fi
-p1="${sp}${1}${sp}"
-p2="${sp}${2:-$1}${sp}"
-p3="${sp}${3:-$1}${sp}"
+p1="${sp:-}${1:-}${sp:-}"
+p2="${sp:-}${2:-${1:-}}${sp:-}"
+p3="${sp:-}${3:-${1:-}}${sp:-}"
 
 if [[ "$p1" == "." ]]; then
     p1m=""; p2m=""; p3m=""
@@ -1493,8 +1505,8 @@ done
 
 echo
 printf "${clcya}Select a character by number to view enlarged/copy to clipboard (blank to exit): ${cdef}"
-read n
-if [[ -z "$n" ]]; then
+read n || true
+if [[ -z "${n:-}" ]]; then
     exit
 fi
 echo

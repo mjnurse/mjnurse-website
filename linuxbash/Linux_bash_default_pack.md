@@ -8,7 +8,7 @@ into a linux environment using only a command line terminal.
 
 <script>
   let packText=`# --------------------------------------------------------------------------------------------------
-# CONTENTS: calc, calc.md, cls, cls.md, file-watch-do, file-watch-do.md
+# CONTENTS: calc, calc.md, cls, cls.md, file-watch-do, file_watch_do.md
 # --------------------------------------------------------------------------------------------------
 # FILE: calc
 # --------------------------------------------------------------------------------------------------
@@ -111,7 +111,7 @@ Mk0up2cTt6GFSv5zj2alA+j9Oq+/QxUIILS60wEPa0U75Oa9ixi9sE11YwgcHhK0130iu/Fey82tfBwn
 nWkW+ruFNO7z88tMZ5kCU2Fz7kYrRD6J/qc4vaqNVPTYhi+PBGplmCX+/0p+MXu/ofSIq2R+IMAAA=
 ' | base64 -d | gunzip > file-watch-do; chmod u+x file-watch-do
 # --------------------------------------------------------------------------------------------------
-# FILE: file-watch-do.md
+# FILE: file_watch_do.md
 # --------------------------------------------------------------------------------------------------
 echo 'H4sIAAAAAAACA5Va23LbSJJ911fU0u4VSQvUXbaktmc9tvsSYcsdtnv7we0xQKIoYgUCaFxEcdYTsU/7ARv7hfMle05moQ
 BKsqP3odsUCVRl5eXkycx6YOZJaoNVVM8WQZxvbT14YF40ZWmz2lR1VNutwIzH7+t1as9MnsZBxY+T8dj8FFUmMuHCpsXn2t7UoV
@@ -185,7 +185,7 @@ v1stidr5DlcJJpfiN3C7QrGQZyQwt1J+P8r5t5uqpjPPLIzdbGchNtrHmd/nzm2ont8AWf/iJVBbNXta
 G9ekjV6xPH5nv35bPQvdO/I33rt8Hg1ldEXfmX/xeLPms37cCpe8UM5SxsS4y6F3qZEyD5m6t05XqdDiVdr0Iau1UdLQtyzurKjT
 s79ZGNweywYen8Topcd521V/ze+t5Nf3x6HYbIHxWbv/4mbFt/V015nbBiFRfVALx12xVSMJ+MOhrs53QstgIdrGiCLfCwrNLSEG
 lyaBV3Rphir8VdbXeVXtjeJmvvR2t1ZaMSSp38Hwr5/INBMQAA
-' | base64 -d | gunzip > file-watch-do.md
+' | base64 -d | gunzip > file_watch_do.md
 
 `;
 </script>
@@ -199,7 +199,7 @@ Bad option: -m
 
 ```bash
 # --------------------------------------------------------------------------------------------------
-# CONTENTS: calc, calc.md, cls, cls.md, file-watch-do, file-watch-do.md
+# CONTENTS: calc, calc.md, cls, cls.md, file-watch-do, file_watch_do.md
 # --------------------------------------------------------------------------------------------------
 # FILE: calc
 # --------------------------------------------------------------------------------------------------
@@ -302,7 +302,7 @@ Mk0up2cTt6GFSv5zj2alA+j9Oq+/QxUIILS60wEPa0U75Oa9ixi9sE11YwgcHhK0130iu/Fey82tfBwn
 nWkW+ruFNO7z88tMZ5kCU2Fz7kYrRD6J/qc4vaqNVPTYhi+PBGplmCX+/0p+MXu/ofSIq2R+IMAAA=
 ' | base64 -d | gunzip > file-watch-do; chmod u+x file-watch-do
 # --------------------------------------------------------------------------------------------------
-# FILE: file-watch-do.md
+# FILE: file_watch_do.md
 # --------------------------------------------------------------------------------------------------
 echo 'H4sIAAAAAAACA5Va23LbSJJ911fU0u4VSQvUXbaktmc9tvsSYcsdtnv7we0xQKIoYgUCaFxEcdYTsU/7ARv7hfMle05moQ
 BKsqP3odsUCVRl5eXkycx6YOZJaoNVVM8WQZxvbT14YF40ZWmz2lR1VNutwIzH7+t1as9MnsZBxY+T8dj8FFUmMuHCpsXn2t7UoV
@@ -376,5 +376,5 @@ v1stidr5DlcJJpfiN3C7QrGQZyQwt1J+P8r5t5uqpjPPLIzdbGchNtrHmd/nzm2ont8AWf/iJVBbNXta
 G9ekjV6xPH5nv35bPQvdO/I33rt8Hg1ldEXfmX/xeLPms37cCpe8UM5SxsS4y6F3qZEyD5m6t05XqdDiVdr0Iau1UdLQtyzurKjT
 s79ZGNweywYen8Topcd521V/ze+t5Nf3x6HYbIHxWbv/4mbFt/V015nbBiFRfVALx12xVSMJ+MOhrs53QstgIdrGiCLfCwrNLSEG
 lyaBV3Rphir8VdbXeVXtjeJmvvR2t1ZaMSSp38Hwr5/INBMQAA
-' | base64 -d | gunzip > file-watch-do.md
+' | base64 -d | gunzip > file_watch_do.md
 ```
