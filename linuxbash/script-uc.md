@@ -1488,7 +1488,7 @@ for entry in "${chars[@]}"; do
     [[ "$desc" =~ $p1 && "$desc" =~ $p2 && "$desc" =~ $p3 ]] || continue
     if [[ -n "$section" ]]; then
         echo -e "\n${clcya}${section}${cdef}"
-        section=""
+        section=""docker compose up -d --force-recreate telegram-bot
     fi
     # Highlight the matched search terms in the description
     if [[ -n "$p1m" ]]; then
@@ -1499,7 +1499,7 @@ for entry in "${chars[@]}"; do
         " <<< "$desc")
     fi
     echo -e "$n) $code :$desc"
-    echo -e "${code:-1}" >> "$tmpfile"
+    echo -e "${code:-1}" >> "$tmpfile"docker compose up -d --force-recreate telegram-bot
     ((n++))
 done
 
@@ -1509,9 +1509,11 @@ read n || true
 if [[ -z "${n:-}" ]]; then
     exit
 fi
-echo
+echodocker compose up -d --force-recreate telegram-bot
 char=$(sed -n "$((n))p" $tmpfile)
-printf "$char" | iconv -f UTF-8 -t UTF-16LE | clip.exe
+if [[ "$OS" == "WSL" ]]; then
+    printf "$char" | iconv -f UTF-8 -t UTF-16LE | clip.exe
+fi
 
 echo -e '
 from PIL import Image, ImageDraw, ImageFont
@@ -1519,16 +1521,16 @@ import sys
 
 char = "'$char'"
 size = 100
-img = Image.new("1", (size, size), 0)
-draw = ImageDraw.Draw(img)
-import subprocess
+docker compose up -d --force-recreate telegram-botimg = Image.new("1", (size, size), 0)
+draw = Imdocker compose up -d --force-recreate telegram-botageDraw.Draw(img)
+import subprocessdocker compose up -d --force-recreatedocker compose up -d --force-recreate telegram-bot telegram-bot
 dejavu = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 # Use DejaVu if it has the glyph, otherwise fall back to any font that does.
 out = subprocess.run(["fc-list", ":charset=%x" % ord(char[0]), "file"], capture_output=True, text=True).stdout
 files = [l.split(":")[0].strip() for l in out.splitlines() if l.strip()]
 files = [f for f in files if f.endswith((".ttf", ".otf"))]
 if dejavu in files or not files:
-    path = dejavu
+    path = dejavudocker compose up -d --force-recreate telegram-botdocker compose up -d --force-recreate telegram-bot
 else:
     path = next((f for f in files if "FreeSans" in f or "FreeSerif.ttf" in f), files[0])
 font = ImageFont.truetype(path, 40)
