@@ -5,7 +5,7 @@ contents-list: h1,h2
 
 # BASH
 
-## Variables
+### Variables
 
 ```bash
 ${#var}                # var length.
@@ -24,13 +24,13 @@ $?                     # Last command exit status.
 ${var//[$'\n\r']}      # Strip newlines from var.
 ```
 
-### Indirect variable references
+#### Indirect variable references
 
 ```bash
 export varname=size; export size=100; echo ${varname} ${!varname} # Yields: size 100
 ```
 
-### Setting session path to include current directory
+#### Setting session path to include current directory
 
 ```bash
 export PATH=$PATH:.
@@ -38,7 +38,7 @@ export PATH=$PATH:.
 
 ----
 
-## Arrays
+### Arrays
 
 ```bash
 declare -a arr=("Martin" "is" "cool")
@@ -55,7 +55,7 @@ echo ${arr[10]}  # Yields: ace
 
 ----
 
-## Files
+### Files
 
 ```bash
 if [[ -f $filename ]]; then "echo $filename exists"; fi
@@ -73,7 +73,7 @@ Check for files: [ -<see below> "<filename>" ] # Check for files.
 
 ----
 
-## IF THEN ELSE, CASE
+### IF THEN ELSE, CASE
 
 ```bash
 if [[ "$1" == "-a" || "$1" == "" ]]; then
@@ -98,9 +98,9 @@ esac
 
 ----
 
-## Looping
+### Looping
 
-### Infinite loop
+#### Infinite loop
 
 ```bash
 while [ 1 ]; do 
@@ -108,7 +108,7 @@ while [ 1 ]; do
 done
 ```
 
-### Numeric Loop
+#### Numeric Loop
 
 ```bash
 for ((i=0; i< 10; i++)); do
@@ -121,14 +121,14 @@ for i in $(seq 10 -2 2); do
 done
 ```
 
-### Loop Through Files
+#### Loop Through Files
 
 ```bash
 for file in *.txt; do echo $f; done
 for file in $(find .); do vi file: $f; done
 ```
 
-### Loop Through Dates
+#### Loop Through Dates
 
 ```bash
 start_date="2015-01-27"; end_date="2015-02-02"
@@ -139,7 +139,7 @@ while [[ "$d" < "$end_date" || "$d" = "$end_date" ]]; do
 done
 ```
 
-### Process File Line By Line
+#### Process File Line By Line
 
 ```bash
 while read line; do
@@ -148,7 +148,7 @@ done < filename
 
 ----
 
-## Functions
+### Functions
 
 ```bash
 function check_params() {
@@ -173,7 +173,7 @@ fi
 
 ----
 
-## Generate a Random String (Password)
+### Generate a Random String (Password)
 
 ```bash
 # openssl generate strings in lengths of multiple of 4 (starting position 0) so need to trim
@@ -183,7 +183,7 @@ openssl rand -base64 10 | cut -c -10
 
 ----
 
-## Exit Traps
+### Exit Traps
 
 Run a command when a script exists for any reason.
 
@@ -205,7 +205,7 @@ trap cleanup EXIT
 
 ----
 
-## Scripts
+### Scripts
 
 ```bash
 # Process command line parameters
@@ -225,7 +225,7 @@ done
 
 # LINUX
 
-## System
+### System
 
 ```bash
 uname -a     # Display linux system information 
@@ -242,7 +242,7 @@ finger user  # Display information about user
 
 ----
 
-## Hardware
+### Hardware
 
 ```bash
 dmesg                  # Detected hardware and boot messages
@@ -262,7 +262,7 @@ badblocks -s /dev/sda  # Test for unreadable blocks on disk sda
 
 ----
 
-## Users
+### Users
 
 ```bash
 id                                     # Show the active user id with login and group
@@ -277,7 +277,7 @@ usermod                                # Modify user information
 
 ----
 
-## File Commands
+### File Commands
 
 ```bash
 cat > file                          # Place standard input into file
@@ -318,7 +318,7 @@ xargs                               # Execute command lines from standard input
 
 ----
 
-## Diff
+### Diff
 
 ```bash
 > echo -e "aaa\\nbbb" > a; echo -e "bbb\\nccc" > b; diff a b
@@ -331,7 +331,7 @@ xargs                               # Execute command lines from standard input
 
 ----
 
-## Process
+### Process
 
 ```bash
 ps                      # Display your currently active processes
@@ -348,7 +348,7 @@ fg n                    # Brings job n to the foreground:$
 
 ----
 
-## File Permissions
+### File Permissions
 
 ```bash
 chmod octal file-name                 # Change the permissions of file to octal
@@ -360,7 +360,7 @@ chown owner-user:owner-group filename # Change owner and group owner of the file
 
 ----
 
-## Network 
+### Network 
 
 ```bash
 ip addr show                         # Display all network interfaces and ip address
@@ -379,7 +379,7 @@ netstat -tupl                        # Listing all active listening ports
 
 ----
 
-## Compression / Archives
+### Compression / Archives
 
 ```bash
 tar cf home.tar home       # Create tar named home.tar containing home
@@ -390,7 +390,7 @@ gzip file                  # Compress file and renames it to file.gz
 
 ----
 
-## Install Package
+### Install Package
 
 ```bash
 rpm -i pkgname.rpm  # Install rpm based package
@@ -399,7 +399,7 @@ rpm -e pkgname      # Remove package
 
 ----
 
-## Search
+### Search
 
 ```bash
 grep pattern files            # Search for pattern in files
@@ -411,7 +411,7 @@ find /home -size +10000k      # Find files larger than 10000k in /home
 
 ----
 
-## Login (SSH And TELNET) 
+### Login (SSH And TELNET) 
 
 ```bash
 ssh user@host          # Connect to host as user
@@ -421,7 +421,7 @@ telnet host            # Connect to the system using telnet port
 
 ----
 
-## File Transfer
+### File Transfer
 
 ```bash
 scp file.txt server2:/tmp      # Secure copy file.txt to remote host /tmp folder
@@ -430,7 +430,7 @@ rsync -a /home/apps /backup/   # Synchronize source to destination
 
 ----
 
-## Disk Usage
+### Disk Usage
 
 ```bash
 df -h                          # Show free space on mounted filesystems
@@ -444,7 +444,7 @@ mount device-path mount-point  # Mount a device
 
 ----
 
-## Security
+### Security
 
 ```bash
 sudo /usr/sbin/visudo  # Alter sudo
@@ -452,20 +452,20 @@ sudo /usr/sbin/visudo  # Alter sudo
 
 # Useful / Other
 
-## tarballs
+### tarballs
 
 ```bash
 > tar -cvzf filename sourcedir # Create tarball
 > tar -xvzf filename           # Extract tarball
 ```
 
-## date
+### date
 
 ```bash
 > date +'%y%m%d-%H%M'          # yields 20180101-2301 etc.
 ```
 
-## stderr Redirect
+### stderr Redirect
 
 ```bash
 # Redirect stderr :: 2>&1 - redirect errors, error, linux
@@ -473,7 +473,7 @@ sudo /usr/sbin/visudo  # Alter sudo
 
 ```
 
-## Counting Values In A List
+### Counting Values In A List
 
 ```bash
 > echo "aaa

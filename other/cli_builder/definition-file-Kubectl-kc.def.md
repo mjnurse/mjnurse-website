@@ -121,7 +121,7 @@ _kc_complete() {
     done
 
 }
-complete -F _kc_complete kc @khe @kga @kg @kl @kgn @kgp @kdp @kgpv @kgpvc @kgse @kdse @kgs @kds @kgss @kdss
+complete -F _kc_complete kc @khe @kga @kg @kl @kgn @kgp @kdp @kgpv @kgpvc @kgse @kdse @kgs @kds @kgss @kdss @k
 
 # Shortcut aliases
 alias @khe='kc khe'
@@ -139,6 +139,7 @@ alias @kgs='kc kgs'
 alias @kds='kc kds'
 alias @kgss='kc kgss'
 alias @kdss='kc kdss'
+alias @k='kc help'
 ```
 
 ## Bash script
@@ -170,7 +171,7 @@ if [[ "$1" == "help" || "$1" == "khe" ]]; then
    usage="\x1b[95mhelp \x1b[96m(khe)\x1b[97m [filter]\x1b[92m # Show help, optionally filtered by pattern\x1b[0m"
    check_params $# 0 "Usage: $usage"
    
-   echo -e "\x1b[95mgenerated:2026-11-30 14:11\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-12-08 10:24\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then

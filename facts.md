@@ -4,6 +4,10 @@ A list of FACTS!
 
 <!-- FACTS:START -->
 
+**Fact 7** - A neutron star is the incredibly dense remnant of a collapsed star. If the Sun could somehow collapse into one (it can't), it would shrink from around 1.4 million km across to just 20 km. A teaspoon of neutron-star material would weigh around a billion tonnes! It would also spin dramatically faster, potentially rotating hundreds of times per second. *2026-12-11*
+
+**Fact 6** - Water doesn't freeze at 0C, it melts at 0C. Pure water can remain a liquid down -40C. *2026-12-09*
+
 **Fact 5** - Voyager 1 communicates with Earth from over 16 billion miles away using a ~22-watt transmitter - roughly the power of a fridge lightbulb. The signal arriving at the earth is 0.0000000000000000001 watts and we can detect it! *2026-12-05*
 
 **Fact 4** - Modern hard disk drives "fly" their read/write heads at roughly 3 nanometres above the disk which is spinning at 7,200+ RPM -the equivalent to flying a Boeing 747 at 500mph less than a millimetres off the ground without ever touching it. *2026-12-04*

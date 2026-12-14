@@ -92,7 +92,7 @@ _gc_complete() {
     done
 
 }
-complete -F _gc_complete gc @ghe @gal @gar @gcl @gpg @gpl @gps @gcil @gkcl
+complete -F _gc_complete gc @ghe @gal @gar @gcl @gpg @gpl @gps @gcil @gkcl @g
 
 # Shortcut aliases
 alias @ghe='gc ghe'
@@ -104,6 +104,7 @@ alias @gpl='gc gpl'
 alias @gps='gc gps'
 alias @gcil='gc gcil'
 alias @gkcl='gc gkcl'
+alias @g='gc help'
 ```
 
 ## Bash script
@@ -139,7 +140,7 @@ if [[ "$1" == "help" || "$1" == "ghe" ]]; then
    echo -e "\x1b[92mGCloud (GCP)\x1b[0m"
    echo -e "\x1b[92m------------\x1b[0m"
    
-   echo -e "\x1b[95mgenerated:2026-11-30 14:11\x1b[0m"
+   echo -e "\x1b[95mgenerated:2026-12-08 10:24\x1b[0m"
    echo
    filter="$1"
    if [[ -n "$filter" ]]; then

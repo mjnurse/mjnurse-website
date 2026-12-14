@@ -2,6 +2,8 @@
 title: GMail
 ---
 
+GMail Search options:
+
 |Operation|Operator|Example|
 |---|---|---|
 |Specify the sender|`From:`|`from:amy`|

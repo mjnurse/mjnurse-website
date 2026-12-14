@@ -1,0 +1,114 @@
+---
+title: ms-office: Launches the Microsoft Office application associated with the given file
+---
+
+```bash
+#!/usr/bin/env bash
+help_text="
+NAME
+  ms-office - Launches the Microsoft Office application associated with the given file.
+
+USAGE
+  ms-office <path/url>
+
+OPTIONS
+  -h, --help
+    Show help text.
+
+DESCRIPTION
+  Launches the Microsoft Office application with the specified file.
+  Automatically converts WSL paths to Windows paths when needed.
+
+EXAMPLES
+  ms-office /mnt/c/Users/Documents/file.docx
+  ms-office ./file.xlsx
+  ms-office /mnt/c/Users/Documents/presentation.pptx
+
+AUTHOR
+  mjnurse.github.io - 2025
+"
+
+# help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder
+help_line="Launches the Microsoft Office application associated with the given file"
+web_desc_line="Launches the Microsoft Office application associated with the given file"
+
+# Display usage derived from the help_text
+usage() {
+    awk '
+    /^USAGE$/ { u=1; next }
+    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }
+    u && NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }
+    os && /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }
+    os && o && NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;
+                    dsc[n]=d; l=length(o); if (l>mw) mw=l; o="" }
+    END { for (i=1; i<=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }' <<< "$help_text"
+}
+
+set -euo pipefail # Treat unset variables as an error, fail on pipe errors
+
+# Split combined short arguments (eg -abc) into individual arguments (-a -b -c). Remove "=" symbols.
+new_args=()
+while [[ $# -gt 0 ]]; do
+    if [[ $1 == -* && $1 != --* && ${#1} -gt 2 ]]; then
+        for ((i=1; i<${#1}; i++)); do
+            arg="${1:i:1}"
+            if [[ $arg == "=" ]]; then new_args+=("${1:i+1}"); break; fi
+            new_args+=("-$arg")
+        done
+    else
+        new_args+=("${1/=/ }")
+    fi
+    shift
+done
+set -- "${new_args[@]}"
+
+# Parse command line arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -h|--help)
+            echo -e "$help_text"
+            exit 0
+            ;;
+        -*|--*)
+            echo "Unknown option: $1"
+            usage
+            exit 1
+            ;;
+        *)
+            break
+            ;;
+    esac
+    shift
+done
+
+target="${1:-}"
+
+if [[ "${1:-}" == "" ]]; then
+    usage
+    echo "Try ${0##*/} -h for more information"
+    exit 1
+fi
+
+if [[ "$target" != "" ]]; then
+    # Convert to Windows path
+    if ! file_path=$(wslpath -w "$target" 2>/dev/null); then
+        echo "Error: Failed to convert path '$target' to Windows format." >&2
+        exit 1
+    fi
+
+    # Verify the file exists (for local files)
+    if [[ ! -e "$target" ]]; then
+        echo "Error: File '$target' does not exist." >&2
+        exit 1
+    fi
+fi
+
+# Launch Application
+if ! cmd.exe /c start "" "$file_path"; then
+    echo "Error: Failed to launch Microsoft Office application." >&2
+    exit 1
+fi
+
+exit 0
+
+```

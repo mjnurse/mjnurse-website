@@ -1,0 +1,225 @@
+---
+title: pk: Search for processes matching provided name with option to kill
+---
+
+## Demo
+
+<pre style='background: black; color: white; margin-top: 20px;'>
+$ pk
+No arguments provided.
+Usage: pk [options] &lt;process_name&gt;
+Options:
+  -d, --detail  Show all process columns with headings (default: user, PID, command only).
+  -h, --help    Show help text and exit.
+$ 
+$ sleep 100 &amp;
+[1] 2521365
+$ sleep 200&amp; &amp;
+[2] 2521396
+$ 
+$ pk sleep
+Matching processes:
+
+No.   USER       PID      COMMAND
+1.    martin     2521365  sleep 100
+2.    martin     2521396  sleep 200
+
+Enter number to kill (or press Enter to cancel): 
+Cancelled.
+$ 
+$ pk sleep-sleepdsleep sleep
+Matching processes:
+
+No.   USER       PID     %CPU  %MEM  VSZ        RSS      TTY  STAT  START     TIME      COMMAND
+1.    martin     2521365 0.0   0.0   3136       1976     pts/9 S     18:04     0:00      sleep 100
+2.    martin     2521396 0.0   0.0   3136       1972     pts/9 S     18:04     0:00      sleep 200
+
+Enter number to kill (or press Enter to cancel): 1
+<span style="color:green;">Process killed successfully.</span>
+[1]-  Killed                  sleep 100
+$ 
+$ pk -d sleepsleep
+Matching processes:
+
+No.   USER       PID      COMMAND
+1.    martin     2521396  sleep 200
+
+Enter number to kill (or press Enter to cancel): 
+Cancelled.
+$ 
+$ pk sleep
+Matching processes:
+
+No.   USER       PID      COMMAND
+1.    martin     2521396  sleep 200
+
+Enter number to kill (or press Enter to cancel): 1
+<span style="color:green;">Process killed successfully.</span>
+[2]+  Killed                  sleep 200
+$ 
+</pre>
+
+
+## Script
+
+```bash
+#!/usr/bin/env bash
+help_text="
+NAME
+    pk - Search for processes matching a name, with option to kill
+
+USAGE
+    pk [options] <process_name>
+
+OPTIONS
+    -d, --detail
+        Show all process columns with headings (default: user, PID, command only).
+
+    -h, --help
+        Show help text and exit.
+
+DESCRIPTION
+    Lists processes whose command line matches <process_name>, then prompts
+    to select one by number and kill it. By default only user, PID and
+    command are shown; -d shows all columns with headings. Press Enter at
+    the prompt to cancel.
+
+AUTHOR
+    mjnurse.github.io - 2026
+"
+
+# help_line: Used in "h" (help) bash script. web_desc_line: Used in website builder
+help_line="Search for processes matching provided name with option to kill"
+web_desc_line="Search for processes matching provided name with option to kill"
+
+# Display usage derived from the help_text
+usage() {
+    awk '
+    /^USAGE$/ { u=1; next }
+    /^OPTIONS$/ { u=0; os=1; print "Options:"; next }
+    u && NF { sub(/^[[:space:]]+/, "", $0); print "Usage: " $0 }
+    os && /^[[:space:]]+-/ { o=$0; sub(/^[[:space:]]+/, "", o); next }
+    os && o && NF { d=$0; sub(/^[[:space:]]+/, "", d); ops[++n]=o;
+                    dsc[n]=d; l=length(o); if (l>mw) mw=l; o="" }
+    END { for (i=1; i<=n; i++) printf "  %-*s  %s\n", mw, ops[i], dsc[i] }' <<< "$help_text"
+}
+
+set -euo pipefail # Treat unset variables as an error, fail on pipe errors
+#set -x # for debug, or run bash -x <script>
+
+# Terminal Colours
+cdef="\x1b[39m" # default colour
+cbla="\x1b[30m"; cgra="\x1b[90m"; clgra="\x1b[37m"; cwhi="\x1b[97m"
+cred="\x1b[31m"; cgre="\x1b[32m"; cyel="\x1b[33m"; cblu="\x1b[34m"; cmag="\x1b[35m"; ccya="\x1b[36m";
+clred="\x1b[91m"; clgre="\x1b[92m"; clyel="\x1b[93m"; clblu="\x1b[94m"; clmag="\x1b[95m"; clcya="\x1b[96m"
+
+# Split combined short arguments (eg -abc) into individual arguments (-a -b -c). Remove "=" symbols.
+new_args=()
+while [[ $# -gt 0 ]]; do
+    if [[ $1 == -* && $1 != --* && ${#1} -gt 2 ]]; then
+        for ((i=1; i<${#1}; i++)); do
+            arg="${1:i:1}"
+            if [[ $arg == "=" ]]; then new_args+=("${1:i+1}"); break; fi
+            new_args+=("-$arg")
+        done
+    else
+        new_args+=("${1/=/ }")
+    fi
+    shift
+done
+set -- "${new_args[@]}"
+
+# Defaults
+detail=0
+
+# Parse command line arguments
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        -d|--detail)
+            detail=1
+            shift
+            ;;
+        -h|--help)
+            echo -e "$help_text"
+            exit 0
+            ;;
+        -*|--*)
+            echo "Unknown option: $1"
+            usage
+            exit 1
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
+
+# Validate required arguments
+if [[ $# -eq 0 ]]; then
+    echo "No arguments provided."
+    usage
+    exit 1
+fi
+
+process_name="$1"
+
+# Get matching processes, exclude grep itself and this script
+mapfile -t processes < <(ps aux | grep "$process_name" | grep -v grep | grep -v "bash.*pk")
+
+if [[ ${#processes[@]} -eq 0 ]]; then
+    echo "No processes found matching: $process_name"
+    exit 0
+fi
+
+# Display processes with selection numbers
+# Normal: user, PID, command only. With -d: all columns plus headings.
+echo "Matching processes:"
+echo ""
+printf '%s\n' "${processes[@]}" | awk -v detail="$detail" '
+    BEGIN {
+        if (detail) printf "%-5s %-10s %-7s %-5s %-5s %-10s %-8s %-4s %-5s %-9s %-9s %s\n", "No.", "USER", "PID", "%CPU", "%MEM", "VSZ", "RSS", "TTY", "STAT", "START", "TIME", "COMMAND"
+        else printf "%-5s %-10s %-8s %s\n", "No.", "USER", "PID", "COMMAND"
+    }
+    {
+        cmd = ""
+        for (j = 11; j <= NF; j++) cmd = cmd (j > 11 ? " " : "") $j
+        if (detail) printf "%-5s %-10s %-7s %-5s %-5s %-10s %-8s %-4s %-5s %-9s %-9s %s\n", NR ".", $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, cmd
+        else printf "%-5s %-10s %-8s %s\n", NR ".", $1, $2, cmd
+    }'
+echo ""
+
+# Prompt for selection
+read -rp "Enter number to kill (or press Enter to cancel): " selection
+
+# Check if user pressed Enter (empty input)
+if [[ -z "$selection" ]]; then
+    echo "Cancelled."
+    exit 0
+fi
+
+# Validate input is a number
+if ! [[ "$selection" =~ ^[0-9]+$ ]]; then
+    echo -e "${cred}Invalid input. Cancelled.${cdef}"
+    exit 1
+fi
+
+# Convert to array index (subtract 1)
+index=$((selection - 1))
+
+# Check if selection is valid
+if [[ $index -lt 0 || $index -ge ${#processes[@]} ]]; then
+    echo -e "${cred}Invalid selection. Cancelled.${cdef}"
+    exit 1
+fi
+
+# Extract PID (second column in ps aux output)
+pid=$(awk '{print $2}' <<< "${processes[$index]}")
+
+if kill -9 "$pid"; then
+    echo -e "${clgre}Process killed successfully.${cdef}"
+else
+    echo -e "${cred}Failed to kill process. You may need sudo permissions.${cdef}"
+    exit 1
+fi
+
+```
