@@ -4,6 +4,10 @@ A list of FACTS!
 
 <!-- FACTS:START -->
 
+**Fact 9** - During the last ice age, 20,000–26,000 years ago, the UK was covered in ice roughly 0.9 miles deep. That means even Ben Nevis was hidden, it's only 0.84 miles tall. *2026-12-18*
+
+**Fact 8** - The earth is slowing down. 400 million years ago a day was 21 hours long, a year was 400 days. *2026-12-18*
+
 **Fact 7** - A neutron star is the incredibly dense remnant of a collapsed star. If the Sun could somehow collapse into one (it can't), it would shrink from around 1.4 million km across to just 20 km. A teaspoon of neutron-star material would weigh around a billion tonnes! It would also spin dramatically faster, potentially rotating hundreds of times per second. *2026-12-11*
 
 **Fact 6** - Water doesn't freeze at 0C, it melts at 0C. Pure water can remain a liquid down -40C. *2026-12-09*
