@@ -4,14 +4,6 @@ A list of FACTS!
 
 <!-- FACTS:START -->
 
-**Fact 14** - Del 13 *2026-12-21*
-
-**Fact 13** - Delete 12 *2026-12-18*
-
-**Fact 12** - D 11 *2026-12-18*
-
-**Fact 11** - If the average star was 4 mm across. How big would planet earth be *2026-12-18*
-
 **Fact 10** - If an average sized star were shrunk to the size of a peppercorn (4 mm across), the average distance between stars in the universe would be 75 miles. *2026-12-18*
 
 **Fact 9** - During the last ice age, 20,000–26,000 years ago, the UK was covered in ice roughly 0.9 miles deep. That means even Ben Nevis was hidden, it's only 0.84 miles tall. *2026-12-18*
