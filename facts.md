@@ -4,6 +4,8 @@ A list of FACTS!
 
 <!-- FACTS:START -->
 
+**Fact 14** - Del 13 *2026-12-21*
+
 **Fact 13** - Delete 12 *2026-12-18*
 
 **Fact 12** - D 11 *2026-12-18*
